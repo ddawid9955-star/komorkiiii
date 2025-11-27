@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BioKomórka</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>BioKomórka – Nauka biologii komórki</h1>
+  </header>
+
+  <!-- Quiz -->
+  <section id="quiz">
+    <h2>🧪 Quiz – sprawdź swoją wiedzę</h2>
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- Fiszki -->
+  <section id="fiszki">
+    <h2>📚 Fiszki – nauka pojęć</h2>
+    <div id="flashcards"></div>
+  </section>
+
+  <!-- Interaktywna mapa komórki -->
+  <section id="mapa-interaktywna">
+    <h2>🔬 Interaktywna mapa komórki</h2>
+    <div id="organelles"></div>
+
+    <div id="cell-map">
+      <img src="cell.png" alt="Schemat komórki" usemap="#cellmap" />
+      <map name="cellmap">
+        <area shape="circle" coords="200,200,40" alt="Jądro" onclick="showInfo('Jądro')" />
+        <area shape="circle" coords="350,150,30" alt="Mitochondrium" onclick="showInfo('Mitochondrium')" />
+        <area shape="rect" coords="100,300,180,340" alt="Aparat Golgiego" onclick="showInfo('Aparat Golgiego')" />
+        <area shape="rect" coords="250,300,350,340" alt="ER szorstkie" onclick="showInfo('ER szorstkie')" />
+        <area shape="rect" coords="400,300,500,340" alt="ER gładkie" onclick="showInfo('ER gładkie')" />
+        <area shape="circle" coords="150,100,25" alt="Rybosomy" onclick="showInfo('Rybosomy')" />
+        <area shape="circle" coords="450,100,30" alt="Chloroplasty" onclick="showInfo('Chloroplasty')" />
+      </map>
+    </div>
+
+    <div id="info-box" class="info-box"></div>
+  </section>
+
+  <!-- Porównanie komórek -->
+  <section id="porownania">
+    <h2>📊 Porównanie komórek eukariotycznych</h2>
+    <div id="comparison-image">
+      <img src="porownanie-komorek.png" alt="Porównanie komórek roślinnych, grzybowych i zwierzęcych" />
+    </div>
+  </section>
+
+  <!-- Pytania otwarte -->
+  <section id="pytania-otwarte">
+    <h2>✍️ Pytania otwarte</h2>
+    <button id="losuj-btn">Losuj pytanie</button>
+    <div id="pytanie-box" class="pytanie-box"></div>
+    <textarea id="odpowiedz" rows="4" cols="50" placeholder="Wpisz swoją odpowiedź..."></textarea><br>
+    <button id="sprawdz-odpowiedz-btn">Sprawdź odpowiedź</button>
+    <div id="wynik-box" class="wynik-box"></div>
+  </section>
+
+  <!-- Ćwiczenia z pełnymi definicjami -->
+  <section id="cwiczenie-pelne-definicje">
+    <h2>📗 Ćwiczenie – podaj definicję</h2>
+    <form onsubmit="return false;">
+      <p>Wpisz własnymi słowami definicję każdego pojęcia:</p>
+
+      <label>1. Rybosomy to: <br><textarea id="defFull1"></textarea></label><br>
+      <label>2. Błona komórkowa to: <br><textarea id="defFull2"></textarea></label><br>
+      <label>3. Aparat Golgiego to: <br><textarea id="defFull3"></textarea></label><br>
+      <label>4. Siateczka szorstka to: <br><textarea id="defFull4"></textarea></label><br>
+      <label>5. Siateczka gładka to: <br><textarea id="defFull5"></textarea></label><br>
+      <label>6. Mitochondrium to: <br><textarea id="defFull6"></textarea></label><br>
+      <label>7. Chloroplasty to: <br><textarea id="defFull7"></textarea></label><br>
+      <label>8. Plazmodesmy to: <br><textarea id="defFull8"></textarea></label><br>
+      <label>9. Ściana komórkowa roślin to: <br><textarea id="defFull9"></textarea></label><br>
+      <label>10. Roztwór hipertoniczny to: <br><textarea id="defFull10"></textarea></label><br>
+      <label>11. Roztwór izotoniczny to: <br><textarea id="defFull11"></textarea></label><br>
+      <label>12. Roztwór hipotoniczny to: <br><textarea id="defFull12"></textarea></label><br>
+      <label>13. Ściana komórkowa bakterii to: <br><textarea id="defFull13"></textarea></label><br>
+      <label>14. Komórka Gram-dodatnia to: <br><textarea id="defFull14"></textarea></label><br>
+      <label>15. Komórka Gram-ujemna to: <br><textarea id="defFull15"></textarea></label><br>
+
+      <button id="sprawdz-definicje-btn">Sprawdź odpowiedzi</button>
+      <div id="wynik-pelne-definicje" class="wynik-box"></div>
+    </form>
+  </section>
+
+  <!-- Definicje -->
+  <section id="definicje">
+    <h2>📖 Definicje zagadnień</h2>
+    <div id="definicje-box"></div>
+  </section>
+
+  <!-- Mapy komórek (obrazy) -->
+  <section id="mapy-komorek">
+    <h2>🧬 Mapy komórek</h2>
+
+    <div class="cell-group">
+      <h3>🌱 Komórka roślinna</h3>
+      <img src="komorka-roslinna.png" alt="Komórka roślinna" />
+    </div>
+
+    <div class="cell-group">
+      <h3>🐾 Komórka zwierzęca</h3>
+      <img src="komorka-zwierzeca.png" alt="Komórka zwierzęca" />
+    </div>
+
+    <div class="cell-group">
+      <h3>🍄 Komórka grzybowa</h3>
+      <img src="komorka-grzybowa.png" alt="Komórka grzybowa" />
+    </div>
+
+    <div class="cell-group">
+      <h3>🦠 Komórka bakteryjna</h3>
+      <img src="komorka-bakteryjna.png" alt="Komórka bakteryjna" />
+    </div>
+
+    <h3>🔍 Główne różnice między komórkami</h3>
+    <ul>
+      <li><strong>Roślinna</strong>: ma chloroplasty, ścianę komórkową z celulozy, dużą wakuolę</li>
+      <li><strong>Zwierzęca</strong>: brak ściany komórkowej i chloroplastów, obecne centriole</li>
+      <li><strong>Grzybowa</strong>: ściana komórkowa z chityny, brak chloroplastów</li>
+      <li><strong>Bakteryjna</strong>: brak jądra, obecne plazmidy, genofor, otoczka śluzowa</li>
+    </ul>
+  </section>
+
+  <!-- Ćwiczenia interaktywne dla komórek -->
+  <section id="cwiczenie-grzybowa">
+    <h2>🍄 Komórka grzybowa – ćwiczenie interaktywne</h2>
+    <img src="komorka-grzybowa-cwiczenie.png" alt="Komórka grzybowa ćwiczenie" />
+    <form onsubmit="return false;">
+      <p>Wpisz nazwy struktur oznaczonych cyframi:</p>
+      <label>1: <input type="text" id="grzyb1" /></label><br>
+      <label>2: <input type="text" id="grzyb2" /></label><br>
+      <label>3: <input type="text" id="grzyb3" /></label><br>
+      <label>4: <input type="text" id="grzyb4" /></label><br>
+      <label>5: <input type="text" id="grzyb5" /></label><br>
+      <label>6: <input type="text" id="grzyb6" /></label><br>
+      <label>7: <input type="text" id="grzyb7" /></label><br>
+      <label>8: <input type="text" id="grzyb8" /></label><br>
+      <label>9: <input type="text" id="grzyb9" /></label><br>
+      <button id="sprawdz-grzybowa-btn">Sprawdź odpowiedzi</button>
+      <div id="wynik-grzybowa" class="wynik-box"></div>
+    </form>
+  </section>
+
+  <section id="cwiczenie-zwierzeca">
+    <h2>🐾 Komórka zwierzęca – ćwiczenie interaktywne</h2>
+    <img src="komorka-zwierzeca-cwiczenie.png" alt="Komórka zwierzęca ćwiczenie" />
+    <form onsubmit="return false;">
+      <p>Wpisz nazwy struktur oznaczonych cyframi:</p>
+      <label>1: <input type="text" id="zwierze1" /></label><br>
+      <label>2: <input type="text" id="zwierze2" /></label><br>
+      <label>3: <input type="text" id="zwierze3" /></label><br>
+      <label>4: <input type="text" id="zwierze4" /></label><br>
+      <label>5: <input type="text" id="zwierze5" /></label><br>
+      <label>6: <input type="text" id="zwierze6" /></label><br>
+      <label>7: <input type="text" id="zwierze7" /></label><br>
+      <label>8: <input type="text" id="zwierze8" /></label><br>
+      <label>9: <input type="text" id="zwierze9" /></label><br>
+      <label>10: <input type="text" id="zwierze10" /></label><br>
+      <button id="sprawdz-zwierzeca-btn">Sprawdź odpowiedzi</button>
+      <div id="wynik-zwierzeca" class="wynik-box"></div>
+    </form>
+  </section>
+
+  <section id="cwiczenie-roslinna">
+    <h2>🌱 Komórka roślinna – ćwiczenie interaktywne</h2>
+    <img src="komorka-roslinna-cwiczenie.png" alt="Komórka roślinna ćwiczenie" />
+    <form onsubmit="return false;">
+      <p>Wpisz nazwy struktur oznaczonych cyframi:</p>
+      <label>1: <input type="text" id="roslina1" /></label><br>
+      <label>2: <input type="text" id="roslina2" /></label><br>
+      <label>3: <input type="text" id="roslina3" /></label><br>
+      <label>4: <input type="text" id="roslina4" /></label><br>
+      <label>5: <input type="text" id="roslina5" /></label><br>
+      <label>6: <input type="text" id="roslina6" /></label><br>
+      <label>7: <input type="text" id="roslina7" /></label><br>
+      <label>8: <input type="text" id="roslina8" /></label><br>
+      <label>9: <input type="text" id="roslina9" /></label><br>
+      <label>10: <input type="text" id="roslina10" /></label><br>
+      <label>11: <input type="text" id="roslina11" /></label><br>
+      <label>12: <input type="text" id="roslina12" /></label><br>
+      <label>13: <input type="text" id="roslina13" /></label><br>
+      <label>14: <input type="text" id="roslina14" /></label><br>
+      <button id="sprawdz-roslinna-btn">Sprawdź odpowiedzi</button>
+      <div id="wynik-roslinna" class="wynik-box"></div>
+    </form>
+  </section>
+
+  <section id="cwiczenie-bakteryjna">
+    <h2>🦠 Komórka bakteryjna – ćwiczenie interaktywne</h2>
+    <img src="komorka-bakteryjna-cwiczenie.png" alt="Komórka bakteryjna ćwiczenie" />
+    <form onsubmit="return false;">
+      <p>Wpisz nazwy struktur oznaczonych cyframi:</p>
+      <label>1: <input type="text" id="bakteria1" /></label><br>
+      <label>2: <input type="text" id="bakteria2" /></label><br>
+      <label>3: <input type="text" id="bakteria3" /></label><br>
+      <label>4: <input type="text" id="bakteria4" /></label><br>
+      <label>5: <input type="text" id="bakteria5" /></label><br>
+      <label>6: <input type="text" id="bakteria6" /></label><br>
+      <label>7: <input type="text" id="bakteria7" /></label><br>
+      <label>8: <input type="text" id="bakteria8" /></label><br>
+      <label>9: <input type="text" id="bakteria9" /></label><br>
+      <button id="sprawdz-bakteryjna-btn">Sprawdź odpowiedzi</button>
+      <div id="wynik-bakteryjna" class="wynik-box"></div>
+    </form>
+  </section>
+
+  <footer>
+    <p>BioKomórka • wersja lokalna</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

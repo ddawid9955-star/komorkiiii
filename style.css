@@ -1,0 +1,29 @@
+:root{
+  --accent:#2c3e50;
+  --muted:#7f8c8d;
+  --success:#27ae60;
+  --danger:#e74c3c;
+  --card:#f7f9fa;
+}
+
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+body{margin:0;padding:20px;background:#fff;color:#222}
+header h1{margin:0 0 18px 0;color:var(--accent)}
+section{margin-bottom:28px;padding:12px;border-radius:8px;background:#fbfcfd;border:1px solid #eef2f5}
+h2{margin:0 0 10px 0;font-size:1.1rem}
+input[type="text"],textarea,button{font-size:14px}
+textarea{width:100%;min-height:56px;padding:8px;border-radius:6px;border:1px solid #d0d7de}
+input[type="text"]{padding:6px;border-radius:4px;border:1px solid #d0d7de;width:60%}
+button{padding:8px 12px;border-radius:6px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+button:hover{opacity:.95}
+.card{display:inline-block;padding:10px;margin:6px;border-radius:8px;background:var(--card);border:1px solid #e6eef3;cursor:pointer;min-width:140px}
+.hidden{display:none}
+.info-box{margin-top:10px;padding:8px;background:#fff;border-radius:6px;border:1px solid #e6eef3}
+.wynik-box{margin-top:10px;font-weight:600}
+.pytanie-box{margin:8px 0;padding:8px;background:#fff;border-radius:6px;border:1px solid #e6eef3}
+img{max-width:100%;height:auto;border-radius:6px}
+label{display:block;margin:8px 0}
+footer{margin-top:20px;color:var(--muted);font-size:13px}
+@media (max-width:600px){
+  input[type="text"]{width:100%}
+}
